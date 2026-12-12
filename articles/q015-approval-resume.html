@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我只批准了“通知经理”，为什么 Agent 又下了一单？ · AI Agent 中断与恢复问题公报</title><style>
+:root{color-scheme:light;--ink:#142e2c;--quiet:#485d5b;--line:#d5dfd9;--accent:#086352;--wash:#edf4ee;
+ font:100%/1.55 "Source Sans 3","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fbfbf7}
+*{box-sizing:border-box}body{margin:0}a,summary{color:var(--accent)}a{text-underline-offset:.19em}
+button,textarea{font:inherit}button,summary{cursor:pointer}a,button,summary,textarea{touch-action:manipulation}
+:focus-visible{outline:3px solid #b05b16;outline-offset:3px}
+.wrap{max-width:55rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header{border-bottom:1px solid var(--line)}.mast{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;min-height:4rem;flex-wrap:wrap;padding-block:.6rem}
+.brand{color:var(--ink);font-weight:720;text-decoration:none}.mast nav,.archive nav{display:flex;gap:.5rem 1.15rem;align-items:center;flex-wrap:wrap}
+.mast nav a{font-size:.92rem}.skip{position:absolute;left:.5rem;top:-10rem;background:white;padding:.5rem}.skip:focus{top:.3rem}
+main{padding-block-end:1.25rem!important}.hero{margin-block:clamp(1.8rem,5vw,3.3rem) 1.4rem}
+.kicker,.metadata,.caption{color:var(--quiet);font-size:.875rem}.kicker{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem .8rem;margin:0}
+.kicker strong{color:var(--accent)}h1,h2,h3{line-height:1.28;text-wrap:pretty}h1{font-size:clamp(1.95rem,5vw,3rem);letter-spacing:-.035em;margin:.4rem 0 .6rem}
+h2{font-size:1.32rem;margin:0}h3{font-size:1.12rem;margin:.2rem 0}.hero p:last-child{margin-bottom:0}.scope{color:var(--quiet);margin:.3rem 0}
+.section{margin:1.8rem 0}.section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem .9rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink)}.jump{font-size:.9rem}
+.card{padding:.95rem 0 .9rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}.card:target{border-inline-start:3px solid var(--accent);padding-inline-start:.75rem}
+.caption{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem}.qid{font:600 .82rem "IBM Plex Mono",Consolas,monospace;letter-spacing:.015em;color:var(--accent)}
+.sources,.edlinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .75rem;font-size:.9rem;margin:.3rem 0}.sources a{overflow-wrap:anywhere}
+.card>details>summary,.method>details>summary{padding:.32rem 0;font-size:.92rem;font-weight:650;width:fit-content}
+.body{margin:.35rem 0 .25rem;background:#fff;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.4rem}.body dl{margin:0}.body dt{font-weight:660}.body dd{margin:.16rem 0 .75rem;overflow-wrap:anywhere}.body dd:last-child{margin-bottom:0}
+.delta{padding:.45rem .65rem;margin:.45rem 0 .35rem;background:var(--wash);border-inline-start:3px solid #588567}
+.personal{display:flex;gap:.4rem .8rem;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:.8rem;padding-top:.7rem}
+.personal button{background:#fff;border:1px solid #8ca69a;border-radius:.35rem;color:var(--accent);padding:.3rem .55rem;font-weight:600}
+.personal [aria-pressed=true]{color:white;background:var(--accent)}.personal summary{font-size:.9rem}.personal details[open]{flex:1 0 100%}
+.personal textarea{display:block;width:min(100%,34rem);min-height:3.8rem;padding:.45rem;margin:.28rem 0;border:1px solid #8ca69a;border-radius:.3rem}
+.private{font-size:.81rem;color:var(--quiet);margin:.25rem 0}.status{font-size:.84rem;margin:0}.status:empty{display:none}[hidden]{display:none!important}
+.method{background:var(--wash);border:1px solid #cbdacb;border-radius:.5rem;padding:.85rem 1rem;scroll-margin-top:1rem}.routes,.stages{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.25rem .55rem;align-items:baseline;margin:.55rem 0}
+.routes li{background:#fff;border:1px solid #ccdace;border-radius:.25rem;padding:.2rem .45rem;font-size:.91rem}.routes b{color:var(--accent)}.stages li{font-size:.9rem}.stages li+li:before{content:"→";margin-right:.55rem;color:#477666}
+.metrics{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.65rem 0}.metrics div{display:flex;gap:.35rem;align-items:baseline}.metrics dt{color:var(--quiet)}.metrics dd{font-weight:680;margin:0}.method li code{overflow-wrap:anywhere;white-space:normal}
+.rubric{border-top:1px solid var(--line);padding-top:.6rem;margin:.7rem 0;scroll-margin-top:1rem}.rubric h3{font-size:1rem}
+.rubric dl{display:grid;grid-template-columns:max-content 1fr;gap:.24rem .65rem;font-size:.91rem;margin:.4rem 0}.rubric dt{font-weight:680}.rubric dd{margin:0}
+.audit{margin:.65rem 0}.audit summary{font-weight:650}.audit table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:.87rem;margin-top:.55rem}
+.audit th,.audit td{padding:.3rem .35rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;overflow-wrap:anywhere}
+.audit th:first-child{width:36%}.topic-nav{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
+.coverage{margin:.65rem 0 0}.coverage dl{display:flex;gap:.3rem 1.1rem;flex-wrap:wrap;margin:0}.coverage dl div{display:flex;align-items:baseline;gap:.3rem}
+.coverage dt{color:var(--quiet);font-size:.87rem}.coverage dd{margin:0;font-weight:660;color:var(--accent)}
+.method p{margin:.55rem 0}.archive{border-top:1px solid var(--line);padding-block:1.1rem 2rem}.archive h2{font-size:1rem;margin:0 0 .45rem}
+.dir-list{list-style:none;padding:0;margin:0}.dir-list li{padding:.7rem 0;border-bottom:1px solid var(--line)}.dir-list h3 a{color:var(--ink)}
+@media(max-width:36rem){.mast{min-height:0}.brand{flex-basis:100%}.section{margin:1.4rem 0}.body,.method{padding:.65rem .72rem}.stages{gap:.2rem .4rem}}
+@media(max-width:36rem){.audit table,.audit tbody,.audit tr{display:block}
+.audit thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.audit tr{padding:.45rem 0;border-bottom:1px solid var(--line)}.audit td{display:grid;grid-template-columns:minmax(5rem,.8fr) minmax(0,1.6fr);
+gap:.3rem;border:0;padding:.1rem 0}.audit td::before{content:attr(data-label);color:var(--quiet)}}
+
+.story{max-width:49rem;overflow-wrap:anywhere;padding-bottom:3rem}
+.back{display:inline-block;padding:.8rem 0}.story h1{margin-block:1.5rem 1rem}
+.story h2,.story h3{margin-block:1.8em .6em}
+.story p,.story li{line-height:1.85}.story code{font-size:.92em;background:var(--wash);padding:.08em .25em}
+.story pre,.table-scroll{overflow-x:auto}.story pre{padding:.75rem;background:var(--wash)}
+.story table{width:100%;border-collapse:collapse;font-size:.94rem}
+.story th,.story td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:start;vertical-align:top}
+.story th{background:var(--wash)}.story .right{text-align:end}.story .center{text-align:center}
+</style></head>
+<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q015">← 返回创刊号 · Q015</a></nav></header>
+<main class="wrap story"><article><h1>我只批准了“通知经理”，为什么 Agent 又下了一单？</h1>
+<p>复现脚本里，一笔模拟订单已经提交，工具也返回了订单号。Agent 还在等一个决定：可以通知经理吗？批准的是这条通知，最终返回的却是第二笔订单的编号。</p>
+<p>这是 OpenAI Agents SDK for Python 里一个已经修复的问题。我想先弄清楚，<strong>第二次下单，到底是谁发起的？</strong> 是 SDK 恢复时把上一个工具又执行了一遍，还是模型收到了一个新的回合，又决定下一单？这两种情况在界面上看起来一样，查起来要去两个不同的地方。<a href="https://github.com/openai/openai-agents-python/issues/5239">故障报告和复现脚本</a></p>
+<h2>看看两次下单的调用编号</h2>
+<p>我们用原帖的脚本跑了修复前后的两份源码。脚本用一个列表记下每次工具执行，模型的回答也是预先写好的。模型在第一轮同时请求两个工具：下单（<code>submit_order</code>）和通知经理（<code>notify_manager</code>）。下单直接执行。Agent 配置了 <code>StopAtTools</code>，只要这一轮有下单结果，就该用订单号结束回答。</p>
+<p>我们先让通知也直接执行，再把它改成需要审批。模型的剧本、工具和停止规则都相同。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">SDK 源码</th><th scope="col">发通知的条件</th><th scope="col" class="right">模型调用</th><th scope="col" class="right">模拟下单</th><th scope="col">最终回答</th></tr></thead><tbody><tr><td>修复前</td><td>直接执行</td><td class="right">1 次</td><td class="right">1 次</td><td>第一笔订单</td></tr><tr><td>修复前</td><td>批准后继续</td><td class="right">2 次</td><td class="right">2 次</td><td>第二笔订单</td></tr><tr><td>修复后</td><td>直接执行</td><td class="right">1 次</td><td class="right">1 次</td><td>第一笔订单</td></tr><tr><td>修复后</td><td>批准后继续</td><td class="right">1 次</td><td class="right">1 次</td><td>第一笔订单</td></tr></tbody></table></div>
+<p>第二行里，工具实际执行的顺序是 <strong>下单 → 通知经理 → 再下单</strong>。脚本给第一次下单请求起的编号是 <code>c_submit</code>。审批恢复后，SDK 又调用了一次模型，模型才发出另一个编号为 <code>c_submit2</code> 的下单请求。正是这个新请求产生了第二笔订单。</p>
+<p>这里有个实验细节：原帖作者故意把模型的第二轮回答写成“再下一单”，让本来不该出现的那一轮调用留下痕迹。因此能从实验确认的是 SDK 多问了模型一次。真实模型拿到这个机会后会做什么，还取决于它的回答。</p>
+<h2>恢复后，停止规则看见了什么？</h2>
+<p>SDK 恢复时得做两件事。先找出还欠哪项工作，这时只有通知经理需要执行。等通知发完，再判断这一轮能不能结束，这时<strong>审批前那笔已经做完的订单也得算进去</strong>。</p>
+<p>旧版做对了第一步：它找到了已保存的下单结果，跳过了对应的工具调用。到了第二步，它只把刚刚执行得到的通知结果交给停止规则。规则等的是下单结果，手里却只有“经理已收到通知”，于是执行流程又回到了模型。</p>
+<p>怎么验证结果是丢在这一步的？原帖有个很省事的办法：把停止规则换成自定义回调，让它列出收到的工具名。我们跑同一份脚本，旧版批准后只列出 <code>notify_manager</code>。修复版按顺序列出了 <code>submit_order</code> 和 <code>notify_manager</code>。这样即使模型第二轮只答一句“好的”，也能看出少传了哪一项。</p>
+<h2>修复落在哪一步？</h2>
+<p>上游把改动放在决定最终回答之前。SDK 按调用编号找到审批前保存的结果，把它们和恢复后刚得到的结果，按模型最初请求工具的顺序排好，再交给停止规则。为什么还要保留顺序？如果用户配置的是“取第一个工具的输出”，把刚执行的通知排在最前面，最后显示的就是“经理已收到通知”，用户还是拿不到订单号。<a href="https://github.com/openai/openai-agents-python/blob/872e2d65ae294491b39272d31beaddb922e34bfb/src/agents/run_internal/turn_resolution.py#L2746-L2777">修复代码</a> · <a href="https://github.com/openai/openai-agents-python/blob/872e2d65ae294491b39272d31beaddb922e34bfb/tests/test_resume_tool_use_behavior.py">上游回归测试</a></p>
+<p>这项修复已于北京时间 2026 年 9 月 30 日合并。我们在 Windows、Python 3.12.14 上分别跑了流式与非流式入口，都得到了表里的结果。如果你也在排查“恢复后又执行一次”，可以把<strong>模型调用次数、工具调用编号、实际写入次数</strong>放在一起看。像这一例，只看最后多出一笔订单，很容易从下单函数开始查。一看到第二次模型调用，就知道该往前追问：第一轮明明已经拿到了订单号，为什么还要再问模型？<a href="https://github.com/openai/openai-agents-python/pull/5240">修复合并记录</a></p>
+<p>本文取自《AI Agent Recovery Bulletin》创刊号 Q015。同样是批准一个工具，另一个工具有时还会被跳过。我们把这类报告收在了 Q008。<a href="../editions/001/index.html#Q015">Q015 原题</a> · <a href="../editions/001/index.html#Q008">Q008 并行工具审批</a></p>
+</article></main></body></html>

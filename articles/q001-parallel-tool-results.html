@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搜索结果明明已经显示，为什么重开 Agent 却说没有结果？ · AI Agent 中断与恢复问题公报</title><style>
+:root{color-scheme:light;--ink:#142e2c;--quiet:#485d5b;--line:#d5dfd9;--accent:#086352;--wash:#edf4ee;
+ font:100%/1.55 "Source Sans 3","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fbfbf7}
+*{box-sizing:border-box}body{margin:0}a,summary{color:var(--accent)}a{text-underline-offset:.19em}
+button,textarea{font:inherit}button,summary{cursor:pointer}a,button,summary,textarea{touch-action:manipulation}
+:focus-visible{outline:3px solid #b05b16;outline-offset:3px}
+.wrap{max-width:55rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header{border-bottom:1px solid var(--line)}.mast{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;min-height:4rem;flex-wrap:wrap;padding-block:.6rem}
+.brand{color:var(--ink);font-weight:720;text-decoration:none}.mast nav,.archive nav{display:flex;gap:.5rem 1.15rem;align-items:center;flex-wrap:wrap}
+.mast nav a{font-size:.92rem}.skip{position:absolute;left:.5rem;top:-10rem;background:white;padding:.5rem}.skip:focus{top:.3rem}
+main{padding-block-end:1.25rem!important}.hero{margin-block:clamp(1.8rem,5vw,3.3rem) 1.4rem}
+.kicker,.metadata,.caption{color:var(--quiet);font-size:.875rem}.kicker{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem .8rem;margin:0}
+.kicker strong{color:var(--accent)}h1,h2,h3{line-height:1.28;text-wrap:pretty}h1{font-size:clamp(1.95rem,5vw,3rem);letter-spacing:-.035em;margin:.4rem 0 .6rem}
+h2{font-size:1.32rem;margin:0}h3{font-size:1.12rem;margin:.2rem 0}.hero p:last-child{margin-bottom:0}.scope{color:var(--quiet);margin:.3rem 0}
+.section{margin:1.8rem 0}.section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem .9rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink)}.jump{font-size:.9rem}
+.card{padding:.95rem 0 .9rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}.card:target{border-inline-start:3px solid var(--accent);padding-inline-start:.75rem}
+.caption{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem}.qid{font:600 .82rem "IBM Plex Mono",Consolas,monospace;letter-spacing:.015em;color:var(--accent)}
+.sources,.edlinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .75rem;font-size:.9rem;margin:.3rem 0}.sources a{overflow-wrap:anywhere}
+.card>details>summary,.method>details>summary{padding:.32rem 0;font-size:.92rem;font-weight:650;width:fit-content}
+.body{margin:.35rem 0 .25rem;background:#fff;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.4rem}.body dl{margin:0}.body dt{font-weight:660}.body dd{margin:.16rem 0 .75rem;overflow-wrap:anywhere}.body dd:last-child{margin-bottom:0}
+.delta{padding:.45rem .65rem;margin:.45rem 0 .35rem;background:var(--wash);border-inline-start:3px solid #588567}
+.personal{display:flex;gap:.4rem .8rem;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:.8rem;padding-top:.7rem}
+.personal button{background:#fff;border:1px solid #8ca69a;border-radius:.35rem;color:var(--accent);padding:.3rem .55rem;font-weight:600}
+.personal [aria-pressed=true]{color:white;background:var(--accent)}.personal summary{font-size:.9rem}.personal details[open]{flex:1 0 100%}
+.personal textarea{display:block;width:min(100%,34rem);min-height:3.8rem;padding:.45rem;margin:.28rem 0;border:1px solid #8ca69a;border-radius:.3rem}
+.private{font-size:.81rem;color:var(--quiet);margin:.25rem 0}.status{font-size:.84rem;margin:0}.status:empty{display:none}[hidden]{display:none!important}
+.method{background:var(--wash);border:1px solid #cbdacb;border-radius:.5rem;padding:.85rem 1rem;scroll-margin-top:1rem}.routes,.stages{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.25rem .55rem;align-items:baseline;margin:.55rem 0}
+.routes li{background:#fff;border:1px solid #ccdace;border-radius:.25rem;padding:.2rem .45rem;font-size:.91rem}.routes b{color:var(--accent)}.stages li{font-size:.9rem}.stages li+li:before{content:"→";margin-right:.55rem;color:#477666}
+.metrics{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.65rem 0}.metrics div{display:flex;gap:.35rem;align-items:baseline}.metrics dt{color:var(--quiet)}.metrics dd{font-weight:680;margin:0}.method li code{overflow-wrap:anywhere;white-space:normal}
+.rubric{border-top:1px solid var(--line);padding-top:.6rem;margin:.7rem 0;scroll-margin-top:1rem}.rubric h3{font-size:1rem}
+.rubric dl{display:grid;grid-template-columns:max-content 1fr;gap:.24rem .65rem;font-size:.91rem;margin:.4rem 0}.rubric dt{font-weight:680}.rubric dd{margin:0}
+.audit{margin:.65rem 0}.audit summary{font-weight:650}.audit table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:.87rem;margin-top:.55rem}
+.audit th,.audit td{padding:.3rem .35rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;overflow-wrap:anywhere}
+.audit th:first-child{width:36%}.topic-nav{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
+.coverage{margin:.65rem 0 0}.coverage dl{display:flex;gap:.3rem 1.1rem;flex-wrap:wrap;margin:0}.coverage dl div{display:flex;align-items:baseline;gap:.3rem}
+.coverage dt{color:var(--quiet);font-size:.87rem}.coverage dd{margin:0;font-weight:660;color:var(--accent)}
+.method p{margin:.55rem 0}.archive{border-top:1px solid var(--line);padding-block:1.1rem 2rem}.archive h2{font-size:1rem;margin:0 0 .45rem}
+.dir-list{list-style:none;padding:0;margin:0}.dir-list li{padding:.7rem 0;border-bottom:1px solid var(--line)}.dir-list h3 a{color:var(--ink)}
+@media(max-width:36rem){.mast{min-height:0}.brand{flex-basis:100%}.section{margin:1.4rem 0}.body,.method{padding:.65rem .72rem}.stages{gap:.2rem .4rem}}
+@media(max-width:36rem){.audit table,.audit tbody,.audit tr{display:block}
+.audit thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.audit tr{padding:.45rem 0;border-bottom:1px solid var(--line)}.audit td{display:grid;grid-template-columns:minmax(5rem,.8fr) minmax(0,1.6fr);
+gap:.3rem;border:0;padding:.1rem 0}.audit td::before{content:attr(data-label);color:var(--quiet)}}
+
+.story{max-width:49rem;overflow-wrap:anywhere;padding-bottom:3rem}
+.back{display:inline-block;padding:.8rem 0}.story h1{margin-block:1.5rem 1rem}
+.story h2,.story h3{margin-block:1.8em .6em}
+.story p,.story li{line-height:1.85}.story code{font-size:.92em;background:var(--wash);padding:.08em .25em}
+.story pre,.table-scroll{overflow-x:auto}.story pre{padding:.75rem;background:var(--wash)}
+.story table{width:100%;border-collapse:collapse;font-size:.94rem}
+.story th,.story td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:start;vertical-align:top}
+.story th{background:var(--wash)}.story .right{text-align:end}.story .center{text-align:center}
+</style></head>
+<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q001">← 返回创刊号 · Q001</a></nav></header>
+<main class="wrap story"><article><h1>搜索结果明明已经显示，为什么重开 Agent 却说没有结果？</h1>
+<p>凌晨 02:37:25，Pi 在同一轮里发起了三次工具调用。大约 90 秒后，搜索结果出现在终端上，另一项工具还卡着。到了 02:41:15，会话文件里已经有一条新的用户消息，三次调用却连一条结果都没留下。下次继续对话时，模型看到的是三条一模一样的 <code>No result provided</code>。这是使用者从 Pi 0.80.6 的一次真实会话里整理出来的时间线。<a href="https://github.com/earendil-works/pi/issues/7053">Pi 原帖与会话摘录</a></p>
+<p>我最想弄清楚的是那次已经成功的搜索。人看到了答案，工具也确实交了差。<strong>如果就在这时关掉进程，刚才那个答案究竟存在哪里？</strong></p>
+<h2>让一个工具先返回，把另一个留在半路</h2>
+<p>我们在 Windows、Node.js 24.19.0 上用同一版 Pi 做了个小实验。脚本模型在一轮里请求同一个模拟工具两次，先请求慢的，再请求快的。快调用立刻返回 <code>found=42</code>，慢调用必须等实验脚本放行。这样可以把进程停在我们关心的那一刻，两组实验也不用赌网络什么时候超时。</p>
+<p>用的是 Pi 自己的 SDK 会话、会话文件和模型输入转换。原帖作者看到的是终端画面；实验里我们直接监听驱动界面的工具完成事件。收到快调用的编号和 <code>found=42</code> 后，另一个进程打开会话文件，读到的只有用户问题和模型发出的两个调用，工具结果还是 <strong>0 条</strong>。接下来只改一件事：慢调用有没有机会返回。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">从这个时刻往后做什么</th><th scope="col">重开会话文件，能读到几条工具结果？</th><th scope="col">加入“继续”后，Pi 为下一轮模型准备了什么？</th></tr></thead><tbody><tr><td>慢调用仍在等，强制结束工作进程</td><td>0 条</td><td>两个调用都被补成 <code>No result provided</code>，都带错误标记</td></tr><tr><td>放行慢调用，让会话正常结束</td><td>2 条</td><td>慢调用是 <code>slow=done</code>，快调用是 <code>found=42</code>，都标为成功</td></tr></tbody></table></div>
+<p>表中最后一列取自 Pi 重读会话后生成的请求内容，实验在发给模型之前就记下了它。正常结束的那一组里，完成事件是<strong>先快后慢</strong>，重开文件读到的结果却是<strong>先慢后快</strong>，正好和模型最初请求的顺序一致。顺着这两种顺序往回查，就能找到结果一直在等什么。</p>
+<h2>一次完成，两处读者</h2>
+<p>在 Pi 0.80.6 的并行执行代码里，每个工具一结束，就会发出 <code>tool_execution_end</code>。界面订阅了这类事件，所以搜索可以先把答案亮出来。会话文件的写入走的是另一条路径。代码会等同批调用全部结束，再按模型发起调用的顺序逐一发出结果消息。会话收到 <code>message_end</code> 才追加相应记录。慢调用多等一分钟，快调用的结果就跟着多等一分钟才能写进文件。<a href="https://github.com/earendil-works/pi/blob/2b3fda9921b5590f285165287bd442a25817f17b/packages/agent/src/agent-loop.ts#L491-L552">并行工具执行代码</a> · <a href="https://github.com/earendil-works/pi/blob/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/src/core/agent-session.ts#L578-L596">会话写入代码</a></p>
+<p>那句英文又是谁写的？恢复时，Pi 能从会话里读到模型发出过哪些调用。准备下一次请求时，它会按调用编号逐个配对，给缺少结果的调用补上一条带错误标记的消息。于是，一次成功的搜索和一次尚在等待的调用，到模型这里成了同一种表述。单凭这句话，已经分不出哪一个真的跑完了。<a href="https://github.com/earendil-works/pi/blob/2b3fda9921b5590f285165287bd442a25817f17b/packages/ai/src/api/transform-messages.ts#L161-L190">模型输入里补齐缺失结果的代码</a></p>
+<h2>为什么两位贡献者都动了手，却留下两种写法？</h2>
+<p>两人同意先保存已经完成的结果，分歧在于插件该按什么顺序收到消息。一种做法是快调用一完成就保存，同时让公开的结果消息继续按原请求顺序发出。另一种让插件也按完成顺序收到消息，等整批返回时再恢复原请求顺序。假设总是慢调用排第一、快调用排第二，两种设计都能先保住第二份结果，插件最先收到的却可能是不同的那一份。这是原帖里两位贡献者公开讨论过的实现取舍。<a href="https://github.com/earendil-works/pi/issues/7053#issuecomment-5116073075">保留原请求顺序的方案</a> · <a href="https://github.com/earendil-works/pi/issues/7053#issuecomment-5144244575">按完成顺序发送的方案与对照</a></p>
+<p>创刊号把另外两个项目也收在这道题下。Hermes 的报告指向另一个等待点：工具已经返回，下一次模型回复还没结束，此时退出也可能丢掉已完成的记录。Bravebot 则把它写成待实现的验收场景：在工具完成后让进程退出，再检查恢复时会不会重复执行。三个项目碰到的是同一个用户问题，各帖提供的证据不同。<a href="https://github.com/NousResearch/hermes-agent/issues/51089">Hermes 的报告与存储检查</a> · <a href="https://github.com/brave/bravebot/issues/5089">Bravebot 的设计提案</a></p>
+<p>下次再看到“没有结果”，我会先记下那次调用的编号。在工具完成事件里找一次，在重开后的会话记录里找一次，最后看下一轮模型实际会收到什么。这个案例里，第一处还有 <code>found=42</code>，第二处就已经空了。知道它是在哪一步消失的，就不用让搜索工具再跑一遍来证明它刚才成功过。<a href="../editions/001/index.html#Q001">创刊号 Q001 与三条原帖</a></p>
+</article></main></body></html>

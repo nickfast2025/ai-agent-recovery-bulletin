@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一个 Agent，为什么套一层工作流，恢复后就没了下文？ · AI Agent 中断与恢复问题公报</title><style>
+:root{color-scheme:light;--ink:#142e2c;--quiet:#485d5b;--line:#d5dfd9;--accent:#086352;--wash:#edf4ee;
+ font:100%/1.55 "Source Sans 3","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fbfbf7}
+*{box-sizing:border-box}body{margin:0}a,summary{color:var(--accent)}a{text-underline-offset:.19em}
+button,textarea{font:inherit}button,summary{cursor:pointer}a,button,summary,textarea{touch-action:manipulation}
+:focus-visible{outline:3px solid #b05b16;outline-offset:3px}
+.wrap{max-width:55rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header{border-bottom:1px solid var(--line)}.mast{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;min-height:4rem;flex-wrap:wrap;padding-block:.6rem}
+.brand{color:var(--ink);font-weight:720;text-decoration:none}.mast nav,.archive nav{display:flex;gap:.5rem 1.15rem;align-items:center;flex-wrap:wrap}
+.mast nav a{font-size:.92rem}.skip{position:absolute;left:.5rem;top:-10rem;background:white;padding:.5rem}.skip:focus{top:.3rem}
+main{padding-block-end:1.25rem!important}.hero{margin-block:clamp(1.8rem,5vw,3.3rem) 1.4rem}
+.kicker,.metadata,.caption{color:var(--quiet);font-size:.875rem}.kicker{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem .8rem;margin:0}
+.kicker strong{color:var(--accent)}h1,h2,h3{line-height:1.28;text-wrap:pretty}h1{font-size:clamp(1.95rem,5vw,3rem);letter-spacing:-.035em;margin:.4rem 0 .6rem}
+h2{font-size:1.32rem;margin:0}h3{font-size:1.12rem;margin:.2rem 0}.hero p:last-child{margin-bottom:0}.scope{color:var(--quiet);margin:.3rem 0}
+.section{margin:1.8rem 0}.section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem .9rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink)}.jump{font-size:.9rem}
+.card{padding:.95rem 0 .9rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}.card:target{border-inline-start:3px solid var(--accent);padding-inline-start:.75rem}
+.caption{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem}.qid{font:600 .82rem "IBM Plex Mono",Consolas,monospace;letter-spacing:.015em;color:var(--accent)}
+.sources,.edlinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .75rem;font-size:.9rem;margin:.3rem 0}.sources a{overflow-wrap:anywhere}
+.card>details>summary,.method>details>summary{padding:.32rem 0;font-size:.92rem;font-weight:650;width:fit-content}
+.body{margin:.35rem 0 .25rem;background:#fff;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.4rem}.body dl{margin:0}.body dt{font-weight:660}.body dd{margin:.16rem 0 .75rem;overflow-wrap:anywhere}.body dd:last-child{margin-bottom:0}
+.delta{padding:.45rem .65rem;margin:.45rem 0 .35rem;background:var(--wash);border-inline-start:3px solid #588567}
+.personal{display:flex;gap:.4rem .8rem;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:.8rem;padding-top:.7rem}
+.personal button{background:#fff;border:1px solid #8ca69a;border-radius:.35rem;color:var(--accent);padding:.3rem .55rem;font-weight:600}
+.personal [aria-pressed=true]{color:white;background:var(--accent)}.personal summary{font-size:.9rem}.personal details[open]{flex:1 0 100%}
+.personal textarea{display:block;width:min(100%,34rem);min-height:3.8rem;padding:.45rem;margin:.28rem 0;border:1px solid #8ca69a;border-radius:.3rem}
+.private{font-size:.81rem;color:var(--quiet);margin:.25rem 0}.status{font-size:.84rem;margin:0}.status:empty{display:none}[hidden]{display:none!important}
+.method{background:var(--wash);border:1px solid #cbdacb;border-radius:.5rem;padding:.85rem 1rem;scroll-margin-top:1rem}.routes,.stages{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.25rem .55rem;align-items:baseline;margin:.55rem 0}
+.routes li{background:#fff;border:1px solid #ccdace;border-radius:.25rem;padding:.2rem .45rem;font-size:.91rem}.routes b{color:var(--accent)}.stages li{font-size:.9rem}.stages li+li:before{content:"→";margin-right:.55rem;color:#477666}
+.metrics{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.65rem 0}.metrics div{display:flex;gap:.35rem;align-items:baseline}.metrics dt{color:var(--quiet)}.metrics dd{font-weight:680;margin:0}.method li code{overflow-wrap:anywhere;white-space:normal}
+.rubric{border-top:1px solid var(--line);padding-top:.6rem;margin:.7rem 0;scroll-margin-top:1rem}.rubric h3{font-size:1rem}
+.rubric dl{display:grid;grid-template-columns:max-content 1fr;gap:.24rem .65rem;font-size:.91rem;margin:.4rem 0}.rubric dt{font-weight:680}.rubric dd{margin:0}
+.audit{margin:.65rem 0}.audit summary{font-weight:650}.audit table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:.87rem;margin-top:.55rem}
+.audit th,.audit td{padding:.3rem .35rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;overflow-wrap:anywhere}
+.audit th:first-child{width:36%}.topic-nav{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
+.coverage{margin:.65rem 0 0}.coverage dl{display:flex;gap:.3rem 1.1rem;flex-wrap:wrap;margin:0}.coverage dl div{display:flex;align-items:baseline;gap:.3rem}
+.coverage dt{color:var(--quiet);font-size:.87rem}.coverage dd{margin:0;font-weight:660;color:var(--accent)}
+.method p{margin:.55rem 0}.archive{border-top:1px solid var(--line);padding-block:1.1rem 2rem}.archive h2{font-size:1rem;margin:0 0 .45rem}
+.dir-list{list-style:none;padding:0;margin:0}.dir-list li{padding:.7rem 0;border-bottom:1px solid var(--line)}.dir-list h3 a{color:var(--ink)}
+@media(max-width:36rem){.mast{min-height:0}.brand{flex-basis:100%}.section{margin:1.4rem 0}.body,.method{padding:.65rem .72rem}.stages{gap:.2rem .4rem}}
+@media(max-width:36rem){.audit table,.audit tbody,.audit tr{display:block}
+.audit thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.audit tr{padding:.45rem 0;border-bottom:1px solid var(--line)}.audit td{display:grid;grid-template-columns:minmax(5rem,.8fr) minmax(0,1.6fr);
+gap:.3rem;border:0;padding:.1rem 0}.audit td::before{content:attr(data-label);color:var(--quiet)}}
+
+.story{max-width:49rem;overflow-wrap:anywhere;padding-bottom:3rem}
+.back{display:inline-block;padding:.8rem 0}.story h1{margin-block:1.5rem 1rem}
+.story h2,.story h3{margin-block:1.8em .6em}
+.story p,.story li{line-height:1.85}.story code{font-size:.92em;background:var(--wash);padding:.08em .25em}
+.story pre,.table-scroll{overflow-x:auto}.story pre{padding:.75rem;background:var(--wash)}
+.story table{width:100%;border-collapse:collapse;font-size:.94rem}
+.story th,.story td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:start;vertical-align:top}
+.story th{background:var(--wash)}.story .right{text-align:end}.story .center{text-align:center}
+</style></head>
+<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q013">← 返回创刊号 · Q013</a></nav></header>
+<main class="wrap story"><article><h1>同一个 Agent，为什么套一层工作流，恢复后就没了下文？</h1>
+<p>一个工具收到数字 7，把它原样返回，Agent 看到回执就答一句 <code>done</code>。中途把工具打断，再让它继续，这个例子本来只有两步。可是在 Google ADK 2.13.0 里，同一个 Agent 单独运行，能答出这句话；把它放进只有一个节点的工作流，运行也结束了，用户却一句回答都没收到。<a href="https://github.com/google/adk-python/issues/7719">Google ADK 原帖与完整复现脚本</a></p>
+<p>我原先会去翻模型最后说了什么。看了原帖里的对照，更值得先问的是：<strong>恢复以后，工具第二次进门了吗？</strong> 如果连工具都没再进，调整模型怎样组织答案，就查晚了一步。</p>
+<h2>同一个调用，两种入口</h2>
+<p>我们在 Windows、Python 3.12.14 上，用原帖的脚本跑了 <code>google-adk==2.13.0</code>。每一组都让模型发起一次 <code>work(value=7)</code>。工具一进来就记下调用编号，然后停住。脚本等到这一刻，取消正在运行的协程，保留内存里的会话。恢复时沿用这一组原来的运行编号和用户消息，换上一个可以立即返回的同名工具。</p>
+<p>两组唯一要比较的是入口。第一组让处理任务的 Agent 直接当根节点；第二组在外面套一层 <code>Workflow</code>，从起点连到这一个 Agent。两组都走 ADK 自己的 Runner，模型回答由脚本给定。这里测的是同一进程里取消后再继续。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">观察点</th><th scope="col">直接运行 Agent</th><th scope="col">套一层单节点工作流</th></tr></thead><tbody><tr><td>中断前工具进入几次？</td><td>1 次</td><td>1 次</td></tr><tr><td>恢复后工具又进入几次？</td><td>1 次，编号和参数与原调用一致</td><td>0 次</td></tr><tr><td>会话最终记下几条工具回执？</td><td>1 条</td><td>0 条</td></tr><tr><td>用户收到的最终回答</td><td>一条 <code>done</code></td><td>0 条</td></tr></tbody></table></div>
+<p>直接运行的那组，模型一共只生成过一次工具调用。所以恢复时第二次进门的是先前被打断的调用。工作流那组倒也有动静，恢复后足足发了四条事件，其中一条还把工作节点标成了“已完成”。四条里却找不到工具回执，也找不到写给用户的文本。两组的 <code>Event.output</code> 字段都是空的；只盯这个字段，连成功的那组也会被误判。<a href="https://github.com/google/adk-python/issues/7719">原帖对照数据</a> · <a href="https://github.com/google/adk-python/blob/d68ca857d5e3bab8e968d4e5f98ef028eb37dc87/src/google/adk/workflow/_node_status.py#L33-L40">2.13.0 的工作流节点状态</a></p>
+<h2>多出来的那条记录，改变了恢复决定</h2>
+<p>我们又跑了一遍，这次用 Python 的 profiler 记录 SDK 判断下一步时看见的事件，以及函数实际返回的决定。直接运行时，排在记录末尾的是工具调用。它已经发出，还缺一个回应；恢复函数返回 <code>REPLAY_CALLS</code>，按原编号和参数重新进入工具。</p>
+<p>套上工作流后，同一个待答调用仍然找得到。但工作流恢复时又记了一次根节点的进度，恰好排在工具调用之后。此时函数先走到了 <code>PAUSE</code> 分支，没走到后面重放末尾调用的代码。这个例子里从头到尾没有人需要批准什么，一个普通工具也能走到“等待”这一步。<a href="https://github.com/google/adk-python/blob/d68ca857d5e3bab8e968d4e5f98ef028eb37dc87/src/google/adk/flows/llm_flows/core/_resume.py#L429-L452">2.13.0 的恢复分支及判断顺序</a></p>
+<h2>工具能回来，就一定能接着回答吗？</h2>
+<p>这道题值得从公报里单挑出来，还有个原因。原帖里的开发者后来换了版本和存储方式，找到了一个很容易和前面混淆的现象。在 2.15.1 的 SQLite 对照中，让进程在工具内部退出后再恢复，工作流已经能用原编号重进工具。会话也留有回执，可准备下一次模型请求时，工作流补入的节点输入排在那对调用和回执之后，模型实际拿到的上下文里少了这两条。于是它又计划了一次工具调用。这是参与者贴出的另一组复验，条件与我们本地跑的 2.13.0 不同。<a href="https://github.com/google/adk-python/issues/7719#issuecomment-7309745053">社区的 SQLite 对照</a></p>
+<p>针对后一种情况，贡献者在 PR 里调整了节点输入的插入位置，并检查这些记录是否属于同一次运行、同一个节点和分支。截至 2026 年 12 月 12 日，PR 仍在审阅。<a href="https://github.com/google/adk-python/pull/8301">候选修复及回归用例</a></p>
+<p>所以，下次碰到“工作流显示已完成，用户却没等到回答”，我会记下<strong>一个调用编号</strong>，顺着它问三遍：恢复时工具有没有拿到它？会话里有没有挂在它下面的回执？下一轮模型有没有同时收到调用和回执？在 2.13.0 的工作流实验里，第一问就能找到差异；在后来那组 SQLite 对照里，要查到第三问。用户看到的都是任务没按预期接下去，值得翻的却是两处不同的代码。<a href="../editions/001/index.html#Q013">创刊号 Q013</a></p>
+</article></main></body></html>
