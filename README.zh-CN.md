@@ -4,32 +4,36 @@
 
 这份公报整理开发者在 Agent 中断、恢复和重试时遇到的问题。你可以按现象找题，比较不同项目的报告，再回到 GitHub 原帖核对。
 
-## 创刊号 · 2026-12-11
+## 第 002 期 · 2026-12-14
 
-**Agent 断线后重试，工具会重复执行吗？结果还能找回来吗？**
+**Agent 断线或重启后，哪些任务该停，哪些该继续？**
 
-从 38 个仓库的 53 条候选原帖中，本期选出了 15 道独立问题，引用 16 个仓库的 23 条原帖。[阅读中文创刊号](https://nickfast2025.github.io/ai-agent-recovery-bulletin/)
+从 41 个仓库的 52 条原帖中精读 42 条，37 条达到收录标准，归并成 29 道独立问题。加上创刊号顺延的 3 道，共 32 道参与排序。本期刊登 **15 道新题**，引用 **18 个仓库的 19 条原帖**。
+
+[阅读第二期](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html) · [创刊号](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html) · [全部 30 道问题](https://nickfast2025.github.io/ai-agent-recovery-bulletin/questions.html)
 
 ## 一条原帖怎样成为公报里的一道题？
 
 ```mermaid
 flowchart TD
-    A["A · 搜技术词<br/>18 次命中"]
-    B["B · 搜用户看到的现象<br/>18 次命中"]
-    C["C · 把原话交给联网模型<br/>18 次命中"]
-    A --> D["按原帖地址去重<br/>38 个仓库，53 条原帖"]
+    A["A · 搜技术词<br/>18 条候选"]
+    B["B · 搜用户看到的现象<br/>18 条候选"]
+    C["C · 把原话交给联网模型<br/>17 条候选"]
+    A --> D["按原帖地址去重<br/>41 个仓库，52 条原帖"]
     B --> D
     C --> D
-    D --> E["按切题程度初筛<br/>27 条直接相关，8 条待核对"]
-    E --> F["精读 35 条原帖<br/>26 条达到二级或三级"]
-    F --> G["跨项目合并同一问题<br/>18 道独立问题可刊"]
-    G --> H["本期刊登 15 道"]
-    G --> I["3 道顺延"]
+    D --> E["按切题程度初筛<br/>35 条直接相关，7 条待核对"]
+    E --> F["精读 42 条原帖<br/>37 条达到二级或三级"]
+    F --> G["跨项目合并同一问题<br/>29 道独立问题"]
+    G --> H["32 道共同排序"]
+    K["创刊号顺延 3 道"] --> H
+    H --> I["本期刊登 15 道"]
+    H --> J["17 道顺延"]
 ```
 
-三路都从同一个用户问题出发。**A 路**在 GitHub 搜 `retry`、`tool_call_id` 这样的技术词。**B 路**搜用户可能写下的后果，例如“跑了两次”（ran twice）、“明明已经完成”（already completed）。**C 路**把原始问题交给联网模型，由它自己选择搜索措辞和仓库。
+三路都从同一个用户问题出发。**A 路**搜 cancel、subagent 等技术词。**B 路**搜用户能看到的现象，例如“已经叫停，后台还在跑”。两路都检索 12 月 1 日起新开的 GitHub Issue。**C 路**由联网模型选择搜索措辞和仓库，也回看较早的案例。本期有 1 条链接无法核对，入池前已剔除。
 
-编辑先隐藏检索路线和名次，只看开帖描述。直接相关的先读，待核对的随后读，同一档按 A、B、C 轮流取帖。本期初筛排除 18 条。精读的 35 条中，5 条材料待补，4 条读完发现偏题。
+初筛清单隐藏检索路线和名次。直接相关的先读，待核对的随后读，同一档按 A、B、C 轮流取帖。本期初筛排除 10 条。精读的 42 条中，3 条材料待补，2 条超出范围。题卡按原帖整理，本期未独立复现。
 
 | 完整度 | 读者能从原帖核对什么 | 怎么处理 |
 | --- | --- | --- |
@@ -45,18 +49,20 @@ flowchart TD
 
 | 题号 | 使用者遇到的问题 | GitHub 原帖 |
 | --- | --- | --- |
-| [Q001](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q001) | 工具已经交出结果，中途退出后还能找回来吗？ | [earendil-works/pi #7053](https://github.com/earendil-works/pi/issues/7053) · [brave/bravebot #5089](https://github.com/brave/bravebot/issues/5089) · [nousresearch/hermes-agent #51089](https://github.com/nousresearch/hermes-agent/issues/51089) |
-| [Q002](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q002) | 工具已经读到答案，下一步模型请求出错后能接着答吗？ | [nousresearch/hermes-agent #166952](https://github.com/nousresearch/hermes-agent/issues/166952) · [nousresearch/hermes-agent #166971](https://github.com/nousresearch/hermes-agent/issues/166971) |
-| [Q003](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q003) | 进程重启后，为什么同一个动作又要求批准？ | [amaldevice/sasmita #219](https://github.com/amaldevice/sasmita/issues/219) |
-| [Q004](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q004) | 命令只改了注释，为什么相同失败还会跑 35 次？ | [nousresearch/hermes-agent #166463](https://github.com/nousresearch/hermes-agent/issues/166463) |
-| [Q005](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q005) | 延迟搜索已经返回，为什么监控记录仍显示空结果？ | [virgildotcodes/langfuse-laravel #9](https://github.com/virgildotcodes/langfuse-laravel/issues/9) |
-| [Q006](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q006) | 工具结果找不到对应调用后，能否只恢复一次，并在重启后记住这次尝试？ | [nightly-labs/openbot #21270](https://github.com/nightly-labs/openbot/issues/21270) |
-| [Q007](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q007) | 工具执行前后遇到中断，为什么原对话接着发消息也没有用？ | [agentscope-ai/agentscope-java #4448](https://github.com/agentscope-ai/agentscope-java/issues/4448) · [agentscope-ai/agentscope-java #2409](https://github.com/agentscope-ai/agentscope-java/issues/2409) |
-| [Q008](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q008) | 一批工具逐项审批时，已经处理和仍待处理的动作去了哪里？ | [langchain-ai/langgraph #9676](https://github.com/langchain-ai/langgraph/issues/9676) · [microsoft/agent-framework #6910](https://github.com/microsoft/agent-framework/issues/6910) |
-| [Q009](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q009) | 重试或接续时，模型还能把工具反馈对上原调用吗？ | [pydantic/pydantic-ai #12845](https://github.com/pydantic/pydantic-ai/issues/12845) · [cherryhq/cherry-studio #22467](https://github.com/cherryhq/cherry-studio/issues/22467) |
-| [Q010](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q010) | 工具已经完成，恢复或重放事件后为什么界面又在等待？ | [agentscope-ai/agentscope-java #3096](https://github.com/agentscope-ai/agentscope-java/issues/3096) · [anomalyco/opencode #61401](https://github.com/anomalyco/opencode/issues/61401) |
-| [Q011](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q011) | 批准后的工具检查都跑过了，为什么最终记录没有它们的结果？ | [openai/openai-agents-python #5470](https://github.com/openai/openai-agents-python/issues/5470) |
-| [Q012](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q012) | 刷新回来时，为什么刚看到的工具进度消失了？ | [sandialabs/atlas-ui-3 #1122](https://github.com/sandialabs/atlas-ui-3/issues/1122) |
-| [Q013](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q013) | 直接运行能接回同一工具，放进工作流后为什么没有最终回答？ | [google/adk-python #7719](https://github.com/google/adk-python/issues/7719) |
-| [Q014](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q014) | 外部系统可能已经受理，断线后还应该重发吗？ | [microsoft/agent-framework #9204](https://github.com/microsoft/agent-framework/issues/9204) · [vercel/eve #5099](https://github.com/vercel/eve/issues/5099) |
-| [Q015](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html#Q015) | 订单工具已经要求结束，批准通知后为什么又提交一次？ | [openai/openai-agents-python #5239](https://github.com/openai/openai-agents-python/issues/5239) |
+| [Q016](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q016) | 重启后，新助手怎么拿到了旧编号，连评审都没开始就退出了？ | [shinaoka/agent-swarm #143](https://github.com/shinaoka/agent-swarm/issues/143) |
+| [Q017](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q017) | 重启后只剩一条子助手通知，原来的聊天记录去哪了？ | [openclaw/openclaw #219981](https://github.com/openclaw/openclaw/issues/219981) |
+| [Q018](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q018) | 取消了主任务，它派出去的子助手为什么还在干活？ | [cbevard1/aegra #3](https://github.com/cbevard1/aegra/issues/3) · [cbevard1/langhost #3](https://github.com/cbevard1/langhost/issues/3) |
+| [Q019](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q019) | 上级任务已经取消，重启后怎么又启动了八个子进程？ | [taugoust/paseo #78](https://github.com/taugoust/paseo/issues/78) |
+| [Q020](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q020) | 重启后还能读到子助手的结果，为什么看不到实时对话？ | [microsoft/vscode #353244](https://github.com/microsoft/vscode/issues/353244) |
+| [Q021](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q021) | 主助手的回复已经写进记录，为什么聊天框里看不到？ | [microsoft/vscode #353096](https://github.com/microsoft/vscode/issues/353096) |
+| [Q022](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q022) | 模型一直不回话，Agent 能在约定时间内停下来吗？ | [mwbreur/nodedeck #62](https://github.com/mwbreur/nodedeck/issues/62) |
+| [Q023](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q023) | 会话闲着，后台还在干活，能先别关掉它吗？ | [theogmiguel/houston #1015](https://github.com/theogmiguel/houston/issues/1015) |
+| [Q024](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q024) | 重连后对话回来了，怎么找不到刚启动的子助手？ | [gentleman-programming/gentle-shell-gpui #1173](https://github.com/gentleman-programming/gentle-shell-gpui/issues/1173) |
+| [Q025](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q025) | 定时任务显示成功，子助手的报告怎么没发来？ | [nousresearch/hermes-agent #167733](https://github.com/nousresearch/hermes-agent/issues/167733) |
+| [Q026](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q026) | 子助手已经停了，为什么主任务还关不掉？ | [temporal-community/temporal-agent-kit #362](https://github.com/temporal-community/temporal-agent-kit/issues/362) |
+| [Q027](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q027) | 对话窗口已经断开，后台为什么还在生成回答？ | [google/adk-java #1618](https://github.com/google/adk-java/issues/1618) · [google/adk-js #1480](https://github.com/google/adk-js/issues/1480) · [hivenetoss/hivenet_router #170](https://github.com/hivenetoss/hivenet_router/issues/170) |
+| [Q028](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q028) | 换到另一台设备接管会话，能先提醒我还有任务没跑完吗？ | [ahmadhanif12/relay #50](https://github.com/ahmadhanif12/relay/issues/50) |
+| [Q029](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q029) | 子助手不响应取消，主会话要一直等它吗？ | [dunecache/crush #22](https://github.com/dunecache/crush/issues/22) |
+| [Q030](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#Q030) | 我已经取消了工具调用，MCP 服务器收到通知了吗？ | [agno-agi/agno #12198](https://github.com/agno-agi/agno/issues/12198) · [cline/cline #15960](https://github.com/cline/cline/issues/15960) |
+
+[逐条查看原帖筛选记录](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html#method)

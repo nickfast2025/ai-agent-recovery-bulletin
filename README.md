@@ -6,32 +6,36 @@ When a run stops midway, what happens to a tool that has already finished or an 
 
 [Read the bulletin in English](https://nickfast2025.github.io/ai-agent-recovery-bulletin/en/)
 
-## Inaugural edition · December 11, 2026
+## Edition 002 · December 14, 2026
 
-**When an agent retries after a disconnect, do tool calls run twice or lose their results?**
+**When an agent disconnects or restarts, which tasks should stop and which should continue?**
 
-We found 53 distinct GitHub issues across 38 repositories and read 35 in full. Of those, 26 met the inclusion criteria and described 18 distinct questions. This edition features **15 questions**, drawing on **23 original issues from 16 repositories**.
+We found 52 distinct issues across 41 repositories and read 42 in full. The 37 eligible reports formed 29 questions. Three more carried over from the first edition. Of those 32, we selected **15 new questions** citing **19 issues from 18 repositories**.
+
+[Read edition 002](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html) · [Inaugural edition](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html) · [All 30 questions](https://nickfast2025.github.io/ai-agent-recovery-bulletin/questions.en.html)
 
 ## How an issue becomes a bulletin question
 
 ```mermaid
 flowchart TD
-    A["A · Technical terms<br/>18 hits"]
-    B["B · Symptoms users describe<br/>18 hits"]
-    C["C · Web search by a model<br/>18 hits"]
-    A --> D["Deduplicate by issue URL<br/>53 issues from 38 repositories"]
+    A["A · Technical terms<br/>18 candidates"]
+    B["B · Symptoms users describe<br/>18 candidates"]
+    C["C · Web search by a model<br/>17 candidates"]
+    A --> D["Deduplicate by issue URL<br/>52 issues from 41 repositories"]
     B --> D
     C --> D
-    D --> E["Screen for relevance<br/>27 direct matches + 8 uncertain"]
-    E --> F["Read 35 issues in full<br/>26 met Level 2 or 3"]
-    F --> G["Group reports of the same problem<br/>18 distinct eligible questions"]
-    G --> H["15 published"]
-    G --> I["3 carried forward"]
+    D --> E["Screen for relevance<br/>35 direct matches + 7 uncertain"]
+    E --> F["Read 42 issues in full<br/>37 met Level 2 or 3"]
+    F --> G["Group reports of the same problem<br/>29 distinct questions"]
+    G --> H["Rank 32 questions together"]
+    K["3 from the previous queue"] --> H
+    H --> I["15 published"]
+    H --> J["17 carried forward"]
 ```
 
-All three searches start with the same user question. **A** searches GitHub for terms such as `retry` and `tool_call_id`. **B** searches for what a user might write, such as “ran twice” or “already completed.” **C** gives the original question to a web-enabled model that can choose its own wording and repositories.
+All three searches start with the same user question. **A** searches technical terms such as cancel and subagent. **B** searches symptoms such as “keeps running” after cancellation. Both sample GitHub issues opened since December 1. **C** lets a web-enabled model choose queries and repositories, including older cases. One inaccessible link was excluded before screening.
 
-Editors screen the opening account with the search route and rank hidden. They read direct matches first, then uncertain ones, alternating A, B and C within each group. This edition excluded 18 issues at screening. Of the 35 read in full, 5 needed more evidence and 4 turned out to be outside scope.
+The screening list hides search routes and ranks. Editors read direct matches first, then uncertain ones, alternating A, B and C within each group. This edition excluded 10 issues at screening. Of the 42 read in full, three needed more evidence and two fell outside the scope. We reviewed the reports without independently reproducing the behavior.
 
 | Completeness | What readers can verify in the source | Editorial decision |
 | --- | --- | --- |
@@ -47,20 +51,20 @@ Open a question number for the editorial summary or a repository link for the or
 
 | ID | Question | GitHub sources |
 | --- | --- | --- |
-| [Q001](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q001) | Can a finished tool result survive a mid-turn exit? | [earendil-works/pi #7053](https://github.com/earendil-works/pi/issues/7053) · [brave/bravebot #5089](https://github.com/brave/bravebot/issues/5089) · [nousresearch/hermes-agent #51089](https://github.com/nousresearch/hermes-agent/issues/51089) |
-| [Q002](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q002) | Can the agent finish from a saved tool result after its next model request fails? | [nousresearch/hermes-agent #166952](https://github.com/nousresearch/hermes-agent/issues/166952) · [nousresearch/hermes-agent #166971](https://github.com/nousresearch/hermes-agent/issues/166971) |
-| [Q003](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q003) | Why does the same action ask for approval again after restart? | [amaldevice/sasmita #219](https://github.com/amaldevice/sasmita/issues/219) |
-| [Q004](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q004) | Why can one failing command run 35 times with only its comment changed? | [nousresearch/hermes-agent #166463](https://github.com/nousresearch/hermes-agent/issues/166463) |
-| [Q005](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q005) | Why does the trace stay empty after a deferred search returns? | [virgildotcodes/langfuse-laravel #9](https://github.com/virgildotcodes/langfuse-laravel/issues/9) |
-| [Q006](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q006) | Can a task recover once from an unmatched tool result and remember the attempt after restart? | [nightly-labs/openbot #21270](https://github.com/nightly-labs/openbot/issues/21270) |
-| [Q007](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q007) | Why can an interrupted tool leave the same conversation unable to continue? | [agentscope-ai/agentscope-java #4448](https://github.com/agentscope-ai/agentscope-java/issues/4448) · [agentscope-ai/agentscope-java #2409](https://github.com/agentscope-ai/agentscope-java/issues/2409) |
-| [Q008](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q008) | What happens to reviewed and pending tools when a parallel batch resumes? | [langchain-ai/langgraph #9676](https://github.com/langchain-ai/langgraph/issues/9676) · [microsoft/agent-framework #6910](https://github.com/microsoft/agent-framework/issues/6910) |
-| [Q009](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q009) | Will the model still be able to match tool feedback to its call after a retry or resume? | [pydantic/pydantic-ai #12845](https://github.com/pydantic/pydantic-ai/issues/12845) · [cherryhq/cherry-studio #22467](https://github.com/cherryhq/cherry-studio/issues/22467) |
-| [Q010](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q010) | Why does the interface show a finished tool as pending after resume or event replay? | [agentscope-ai/agentscope-java #3096](https://github.com/agentscope-ai/agentscope-java/issues/3096) · [anomalyco/opencode #61401](https://github.com/anomalyco/opencode/issues/61401) |
-| [Q011](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q011) | Why do checks on an approved tool disappear from the final run record? | [openai/openai-agents-python #5470](https://github.com/openai/openai-agents-python/issues/5470) |
-| [Q012](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q012) | Why can tool progress disappear when I reopen a running conversation? | [sandialabs/atlas-ui-3 #1122](https://github.com/sandialabs/atlas-ui-3/issues/1122) |
-| [Q013](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q013) | Why does the same interrupted tool resume directly but yield no final answer inside a workflow? | [google/adk-python #7719](https://github.com/google/adk-python/issues/7719) |
-| [Q014](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q014) | Should recovery resend an action the external service may already have accepted? | [microsoft/agent-framework #9204](https://github.com/microsoft/agent-framework/issues/9204) · [vercel/eve #5099](https://github.com/vercel/eve/issues/5099) |
-| [Q015](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#Q015) | Why does approving a notification trigger another simulated order? | [openai/openai-agents-python #5239](https://github.com/openai/openai-agents-python/issues/5239) |
+| [Q016](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q016) | Why did a new agent reuse an old ID and exit before the review started? | [shinaoka/agent-swarm #143](https://github.com/shinaoka/agent-swarm/issues/143) |
+| [Q017](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q017) | After restart I see only a subagent notice. Where did my chat history go? | [openclaw/openclaw #219981](https://github.com/openclaw/openclaw/issues/219981) |
+| [Q018](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q018) | I cancelled the parent run. Why did its child keep working? | [cbevard1/aegra #3](https://github.com/cbevard1/aegra/issues/3) · [cbevard1/langhost #3](https://github.com/cbevard1/langhost/issues/3) |
+| [Q019](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q019) | Why did eight worker processes come back after their parent tasks were cancelled? | [taugoust/paseo #78](https://github.com/taugoust/paseo/issues/78) |
+| [Q020](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q020) | Why can I read a child’s result after restart but no longer follow its live chat? | [microsoft/vscode #353244](https://github.com/microsoft/vscode/issues/353244) |
+| [Q021](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q021) | The parent’s reply is in the transcript. Why is it missing from chat? | [microsoft/vscode #353096](https://github.com/microsoft/vscode/issues/353096) |
+| [Q022](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q022) | Can the agent stop on time if the model never replies? | [mwbreur/nodedeck #62](https://github.com/mwbreur/nodedeck/issues/62) |
+| [Q023](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q023) | Can an idle session stay open while its background work continues? | [theogmiguel/houston #1015](https://github.com/theogmiguel/houston/issues/1015) |
+| [Q024](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q024) | My chat is back after reconnecting. Where are the new subagents? | [gentleman-programming/gentle-shell-gpui #1173](https://github.com/gentleman-programming/gentle-shell-gpui/issues/1173) |
+| [Q025](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q025) | The scheduled job succeeded. Where is the child’s report? | [nousresearch/hermes-agent #167733](https://github.com/nousresearch/hermes-agent/issues/167733) |
+| [Q026](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q026) | The child stopped. Why is the parent still trying to close? | [temporal-community/temporal-agent-kit #362](https://github.com/temporal-community/temporal-agent-kit/issues/362) |
+| [Q027](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q027) | Why does the model keep generating after the client disconnects? | [google/adk-java #1618](https://github.com/google/adk-java/issues/1618) · [google/adk-js #1480](https://github.com/google/adk-js/issues/1480) · [hivenetoss/hivenet_router #170](https://github.com/hivenetoss/hivenet_router/issues/170) |
+| [Q028](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q028) | Can I see what is still running before I take over a session? | [ahmadhanif12/relay #50](https://github.com/ahmadhanif12/relay/issues/50) |
+| [Q029](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q029) | If a subagent ignores cancellation, how long does the main session wait? | [dunecache/crush #22](https://github.com/dunecache/crush/issues/22) |
+| [Q030](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#Q030) | I cancelled the tool call. Did the MCP server get the message? | [agno-agi/agno #12198](https://github.com/agno-agi/agno/issues/12198) · [cline/cline #15960](https://github.com/cline/cline/issues/15960) |
 
-[Inspect the issue-by-issue screening record](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.en.html#method)
+[Inspect the issue-by-issue screening record](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.en.html#method)
