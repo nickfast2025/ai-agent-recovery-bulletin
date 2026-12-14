@@ -2,6 +2,8 @@
 
 [English](./README.md) · **简体中文**
 
+**[第 001 期（创刊号）](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html) · [第 002 期](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html)** · [全部 30 道问题](https://nickfast2025.github.io/ai-agent-recovery-bulletin/questions.html)
+
 这份公报整理开发者在 Agent 中断、恢复和重试时遇到的问题。你可以按现象找题，比较不同项目的报告，再回到 GitHub 原帖核对。
 
 ## 第 002 期 · 2026-12-14
@@ -9,8 +11,6 @@
 **Agent 断线或重启后，哪些任务该停，哪些该继续？**
 
 从 41 个仓库的 52 条原帖中精读 42 条，37 条达到收录标准，归并成 29 道独立问题。加上创刊号顺延的 3 道，共 32 道参与排序。本期刊登 **15 道新题**，引用 **18 个仓库的 19 条原帖**。
-
-[阅读第二期](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html) · [创刊号](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html) · [全部 30 道问题](https://nickfast2025.github.io/ai-agent-recovery-bulletin/questions.html)
 
 ## 一条原帖怎样成为公报里的一道题？
 

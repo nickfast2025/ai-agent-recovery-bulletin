@@ -53,7 +53,7 @@ gap:.3rem;border:0;padding:.1rem 0}.audit td::before{content:attr(data-label);co
 .story th,.story td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:start;vertical-align:top}
 .story th{background:var(--wash)}.story .right{text-align:end}.story .center{text-align:center}
 </style></head>
-<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q015">← 返回创刊号 · Q015</a></nav></header>
+<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q015">← 返回第 001 期（创刊号） · Q015</a></nav></header>
 <main class="wrap story"><article><h1>我只批准了“通知经理”，为什么 Agent 又下了一单？</h1>
 <p>复现脚本里，一笔模拟订单已经提交，工具也返回了订单号。Agent 还在等一个决定：可以通知经理吗？批准的是这条通知，最终返回的却是第二笔订单的编号。</p>
 <p>这是 OpenAI Agents SDK for Python 里一个已经修复的问题。我想先弄清楚，<strong>第二次下单，到底是谁发起的？</strong> 是 SDK 恢复时把上一个工具又执行了一遍，还是模型收到了一个新的回合，又决定下一单？这两种情况在界面上看起来一样，查起来要去两个不同的地方。<a href="https://github.com/openai/openai-agents-python/issues/5239">故障报告和复现脚本</a></p>

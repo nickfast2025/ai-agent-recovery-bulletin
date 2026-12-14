@@ -53,7 +53,7 @@ gap:.3rem;border:0;padding:.1rem 0}.audit td::before{content:attr(data-label);co
 .story th,.story td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:start;vertical-align:top}
 .story th{background:var(--wash)}.story .right{text-align:end}.story .center{text-align:center}
 </style></head>
-<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q013">← 返回创刊号 · Q013</a></nav></header>
+<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q013">← 返回第 001 期（创刊号） · Q013</a></nav></header>
 <main class="wrap story"><article><h1>同一个 Agent，为什么套一层工作流，恢复后就没了下文？</h1>
 <p>一个工具收到数字 7，把它原样返回，Agent 看到回执就答一句 <code>done</code>。中途把工具打断，再让它继续，这个例子本来只有两步。可是在 Google ADK 2.13.0 里，同一个 Agent 单独运行，能答出这句话；把它放进只有一个节点的工作流，运行也结束了，用户却一句回答都没收到。<a href="https://github.com/google/adk-python/issues/7719">Google ADK 原帖与完整复现脚本</a></p>
 <p>我原先会去翻模型最后说了什么。看了原帖里的对照，更值得先问的是：<strong>恢复以后，工具第二次进门了吗？</strong> 如果连工具都没再进，调整模型怎样组织答案，就查晚了一步。</p>

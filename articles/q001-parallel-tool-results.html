@@ -53,7 +53,7 @@ gap:.3rem;border:0;padding:.1rem 0}.audit td::before{content:attr(data-label);co
 .story th,.story td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:start;vertical-align:top}
 .story th{background:var(--wash)}.story .right{text-align:end}.story .center{text-align:center}
 </style></head>
-<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q001">← 返回创刊号 · Q001</a></nav></header>
+<body><header><nav class="wrap" aria-label="阅读导航"><a class="back" href="../editions/001/index.html#Q001">← 返回第 001 期（创刊号） · Q001</a></nav></header>
 <main class="wrap story"><article><h1>搜索结果明明已经显示，为什么重开 Agent 却说没有结果？</h1>
 <p>凌晨 02:37:25，Pi 在同一轮里发起了三次工具调用。大约 90 秒后，搜索结果出现在终端上，另一项工具还卡着。到了 02:41:15，会话文件里已经有一条新的用户消息，三次调用却连一条结果都没留下。下次继续对话时，模型看到的是三条一模一样的 <code>No result provided</code>。这是使用者从 Pi 0.80.6 的一次真实会话里整理出来的时间线。<a href="https://github.com/earendil-works/pi/issues/7053">Pi 原帖与会话摘录</a></p>
 <p>我最想弄清楚的是那次已经成功的搜索。人看到了答案，工具也确实交了差。<strong>如果就在这时关掉进程，刚才那个答案究竟存在哪里？</strong></p>

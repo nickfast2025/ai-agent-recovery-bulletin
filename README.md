@@ -2,6 +2,8 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
+**中文公报**　[第 001 期（创刊号）](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/001/index.html) · [第 002 期](https://nickfast2025.github.io/ai-agent-recovery-bulletin/editions/002/index.html)
+
 When a run stops midway, what happens to a tool that has already finished or an action someone has already approved? This bulletin groups developers’ reports and feature requests across projects. Each question links to the original GitHub issues and explains what was observed.
 
 [Read the bulletin in English](https://nickfast2025.github.io/ai-agent-recovery-bulletin/en/)
